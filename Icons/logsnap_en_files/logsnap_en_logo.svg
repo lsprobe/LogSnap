@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="2400" height="800" viewBox="0 0 2400 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="iconBg" cx="50%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#153D58"/>
+      <stop offset="56%" stop-color="#0A1624"/>
+      <stop offset="100%" stop-color="#05101A"/>
+    </radialGradient>
+    <linearGradient id="frameGrad" x1="94" y1="86" x2="660" y2="690" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#16B8FF"/>
+      <stop offset="48%" stop-color="#20E2B4"/>
+      <stop offset="100%" stop-color="#90F043"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="850" y1="210" x2="1510" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#15B8FF"/>
+      <stop offset="52%" stop-color="#31E6C0"/>
+      <stop offset="100%" stop-color="#93F044"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="201" y1="225" x2="595" y2="510" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10243A"/>
+      <stop offset="100%" stop-color="#041018"/>
+    </linearGradient>
+    <linearGradient id="lensGrad" x1="468" y1="298" x2="586" y2="428" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8FCFF"/>
+      <stop offset="45%" stop-color="#31D5FF"/>
+      <stop offset="100%" stop-color="#0A4777"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="30" flood-color="#000000" flood-opacity="0.36"/>
+    </filter>
+    <filter id="glow" x="-30%" y="-250%" width="160%" height="600%">
+      <feDropShadow dx="0" dy="0" stdDeviation="9" flood-color="#80FF39" flood-opacity="0.9"/>
+    </filter>
+  </defs>
+
+  <g transform="translate(72 72)" filter="url(#shadow)">
+    <rect x="0" y="0" width="656" height="656" rx="148" fill="url(#iconBg)"/>
+    <rect x="0" y="0" width="656" height="656" rx="148" stroke="url(#frameGrad)" stroke-width="24"/>
+    <path d="M87 245 H148 M532 183 H584 M536 485 H604 M93 490 H151" stroke="#15C8FF" stroke-width="7" stroke-linecap="round" opacity="0.28"/>
+    <circle cx="157" cy="204" r="9" fill="#3DF5B4" opacity="0.7"/>
+    <circle cx="533" cy="232" r="9" fill="#7CF947" opacity="0.7"/>
+
+    <rect x="126" y="200" width="370" height="241" rx="27" fill="#081522" stroke="#A9E8FF" stroke-width="9"/>
+    <rect x="151" y="228" width="320" height="179" rx="15" fill="url(#screenGrad)" stroke="#1D5678" stroke-width="5"/>
+    <path d="M103 466 L520 466 L570 522 C576 530 569 541 559 541 H53 C43 541 36 530 43 522 L103 466Z" fill="#132F47" stroke="#9DEBFF" stroke-width="7"/>
+    <rect x="268" y="515" width="83" height="10" rx="5" fill="#B7F5FF" opacity="0.7"/>
+
+    <path d="M176 318 H229 L248 277 L279 380 L315 238 L356 380 L386 318 H445" stroke="#8BFF3F" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+    <path d="M176 318 H229 L248 277 L279 380 L315 238 L356 380 L386 318 H445" stroke="#E4FF56" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <circle cx="441" cy="327" r="72" fill="url(#lensGrad)" stroke="#EAFBFF" stroke-width="13"/>
+    <path d="M492 380 L563 451" stroke="#D9F6FF" stroke-width="28" stroke-linecap="round"/>
+    <path d="M502 371 L573 442" stroke="#15324A" stroke-width="14" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(820 200)">
+    <text x="0" y="142" font-family="DejaVu Sans, Arial, sans-serif" font-size="168" font-weight="850" letter-spacing="-4" fill="url(#titleGrad)">LogSnap</text>
+    <rect x="5" y="185" width="760" height="5" rx="2.5" fill="#1BA7E6" opacity="0.85"/>
+    <text x="0" y="270" font-family="DejaVu Sans, Arial, sans-serif" font-size="58" font-weight="500" fill="#D9F6FF" letter-spacing="1">PC diagnostics and log analysis</text>
+
+    <g transform="translate(0 326)" opacity="0.92">
+      <rect x="0" y="0" width="228" height="58" rx="29" fill="#071C2D" stroke="#22D0FF" stroke-width="3"/>
+      <circle cx="32" cy="29" r="9" fill="#8BFF3F"/>
+      <text x="58" y="38" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#D9F6FF">LOGS</text>
+
+      <rect x="254" y="0" width="228" height="58" rx="29" fill="#071C2D" stroke="#2EE6B7" stroke-width="3"/>
+      <circle cx="286" cy="29" r="9" fill="#31D5FF"/>
+      <text x="312" y="38" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#D9F6FF">SNAP</text>
+
+      <rect x="508" y="0" width="228" height="58" rx="29" fill="#071C2D" stroke="#93F044" stroke-width="3"/>
+      <circle cx="540" cy="29" r="9" fill="#93F044"/>
+      <text x="566" y="38" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#D9F6FF">SCAN</text>
+    </g>
+  </g>
+</svg>

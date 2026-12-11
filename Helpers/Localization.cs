@@ -1,0 +1,232 @@
+using System.Collections.Generic;
+using ITDiagnosticsTool.Models;
+
+namespace ITDiagnosticsTool.Helpers
+{
+    // English-only. SetLanguage is kept as a no-op for call-site compatibility.
+    public static class Localization
+    {
+        public static void SetLanguage(AppLanguage lang) { /* English only */ }
+        public static AppLanguage Current { get { return AppLanguage.EN; } }
+
+        private static readonly Dictionary<string, string> _dict = new Dictionary<string, string>
+        {
+            // Startup dialog
+            {"startup.subtitle",  "Select how to collect data"},
+            {"startup.network",   "Network\n(via SMB)"},
+            {"startup.local",     "Local\n(this computer)"},
+            // Toolbar
+            {"tb.ip",             "IP:"},
+            {"tb.user",           "Username:"},
+            {"tb.pass",           "Password:"},
+            {"tb.connect",        "Connect & Collect"},
+            {"tb.collect",        "Collect Data"},
+            {"tb.local_desc",     "Local mode - this computer"},
+            {"tb.ai",             "Prepare for AI Analysis"},
+            {"tb.switch_mode",    "Switch Mode"},
+            {"tb.change_output",  "Change Folder"},
+            // Navigation
+            {"nav.sistema",       "System"},
+            {"nav.tinklas",       "Network"},
+            {"nav.updates",       "Windows Updates"},
+            {"nav.programos",     "Programs"},
+            {"nav.tvark",         "Drivers"},
+            {"nav.startup",       "Startup Apps"},
+            {"nav.tasks",         "Scheduled Tasks"},
+            {"nav.services",      "Services"},
+            {"nav.processes",     "Processes"},
+            {"nav.crash",         "Crash / Logs"},
+            {"nav.reliability",   "Reliability"},
+            {"nav.diskhealth",    "Disk Health"},
+            {"nav.bsod",          "BSOD Analysis"},
+            {"nav.shutdowns",     "Shutdowns"},
+            {"nav.store",         "Store Apps"},
+            {"nav.whea",          "Hardware Errors"},
+            {"nav.devices",       "Problem Devices"},
+            {"nav.power",         "Power / Sleep"},
+            {"nav.battery",       "Battery"},
+            {"nav.performance",   "Performance"},
+            {"nav.security",      "Security"},
+            {"nav.overview",      "Overview"},
+            {"nav.recent",        "Recent Changes"},
+            {"nav.diskspace",     "Disk Space"},
+            {"rc.date",           "When"},
+            {"rc.type",           "Type"},
+            {"rc.desc",           "What changed"},
+            {"rc.none",           "No changes recorded in this period"},
+            {"ov.summary",        "Health summary"},
+            {"ov.score",          "Health score / 100"},
+            {"ov.top",            "Top issues (most serious first)"},
+            {"ov.allgood",        "No problems found — everything checked out healthy"},
+            {"ov.passed",         "checks passed"},
+            {"ov.warnings",       "warnings"},
+            {"ov.problems",       "problems"},
+            {"ov.verdict_good",   "Healthy"},
+            {"ov.verdict_warn",   "Attention needed"},
+            {"ov.verdict_bad",    "Problems found"},
+            {"ov.net_limited",    "Network scan - some areas need local mode and were not collected: Store Apps, live Performance test, Power configuration, Battery capacity history, Profile analysis."},
+            // Performance / slowness
+            {"pf.verdict",        "Likely cause of slowness"},
+            {"pf.system",         "A — System evidence"},
+            {"pf.slowstart",      "Slow-boot culprits"},
+            {"pf.profile",        "B — User profile"},
+            {"pf.registry",       "Registry health"},
+            {"pf.mapped",         "Mapped drives"},
+            {"pf.live",           "C — Live latency test"},
+            {"pf.resources",      "Resources"},
+            {"pf.latency",        "Latency benchmarks"},
+            {"pf.notrun",         "Live test not run — click \"Performance test\" in the toolbar"},
+            {"pf.local_only",     "Profile analysis and live test are available in local mode only"},
+            {"pf.testbtn",        "Performance test"},
+            {"pf.testing",        "Testing… (~5s)"},
+            // Battery
+            {"bt.details",        "Battery Health"},
+            {"bt.history",        "Capacity History"},
+            {"bt.period",         "Period"},
+            {"bt.design",         "Design Capacity"},
+            {"bt.full",           "Full Charge"},
+            {"bt.health",         "Health"},
+            {"bt.none",           "No battery detected - this is a desktop system"},
+            {"bt.hist_local",     "Capacity history requires powercfg and is available in local mode only"},
+            // Power / sleep sessions
+            {"pw.sleep",          "Slept at"},
+            {"pw.state",          "State"},
+            {"pw.trigger",        "Trigger"},
+            {"pw.wake",           "Woke at"},
+            {"pw.dur",            "Duration"},
+            {"pw.source",         "Wake Source"},
+            {"pw.result",         "Resume Result"},
+            {"pw.sessions",       "Sleep / Wake Sessions"},
+            {"pw.config",         "Power Configuration"},
+            {"pw.local_only",     "Power configuration (lid action, hibernate, wake devices, sleep study) is available in local mode only"},
+            {"pw.none",           "No sleep or wake activity recorded in this period"},
+            // Problem devices
+            {"dev.name",          "Device"},
+            {"dev.code",          "Problem"},
+            {"dev.desc",          "Description"},
+            {"dev.instance",      "Instance ID"},
+            {"dev.none",          "No problem devices found - all devices OK (good)"},
+            // Store apps
+            {"st.name",           "App"},
+            {"st.ver",            "Version"},
+            {"st.pub",            "Publisher"},
+            {"st.status",         "Update"},
+            {"st.last",           "Last"},
+            {"st.local_only",     "Microsoft Store apps are read with PowerShell on the machine itself and are available in local mode only"},
+            // WHEA hardware errors
+            {"whea.time",         "Date / Time"},
+            {"whea.sev",          "Severity"},
+            {"whea.comp",         "Component"},
+            {"whea.desc",         "Description"},
+            {"whea.none",         "No WHEA hardware errors found - hardware is healthy (good)"},
+            // BSOD / minidump
+            {"bsod.time",         "Time"},
+            {"bsod.code",         "Stop Code"},
+            {"bsod.name",         "Name"},
+            {"bsod.cause",        "Probable Cause"},
+            {"bsod.file",         "File"},
+            {"bsod.none",         "No BSOD dump files found - system had no blue screen (good)"},
+            // Shutdowns
+            {"shd.time",          "Date / Time"},
+            {"shd.id",            "ID"},
+            {"shd.type",          "Type"},
+            {"shd.desc",          "Description"},
+            // Disk health
+            {"dsk.model",         "Disk"},
+            {"dsk.iface",         "Interface"},
+            {"dsk.type",          "Type"},
+            {"dsk.health",        "Health"},
+            {"dsk.wear",          "Wear"},
+            {"dsk.temp",          "Temp"},
+            {"dsk.size",          "Size"},
+            {"dsk.status",        "Status"},
+            {"dsk.smart",         "SMART"},
+            // Status
+            {"status.ready",      "Ready"},
+            {"status.collecting", "Collecting..."},
+            {"status.ok",         "Collected successfully"},
+            {"status.err",        "Collection error"},
+            {"status.ai_saved",   "AI file saved"},
+            // Error messages
+            {"err.no_ip",         "Please enter an IP address"},
+            // System info labels
+            {"si.computer",       "Computer"},
+            {"si.os",             "Operating System"},
+            {"si.model",          "Model"},
+            {"si.serial",         "Serial No."},
+            {"si.cpu",            "CPU"},
+            {"si.ram",            "RAM"},
+            {"si.disk",           "Disk C: (free / total)"},
+            {"si.bios",           "BIOS Version"},
+            {"si.lastboot",       "Last Boot"},
+            {"si.uptime",         "Uptime"},
+            // Network labels
+            {"net.status",        "Status"},
+            {"net.speed",         "Speed"},
+            {"net.gateway",       "Gateway"},
+            // Column headers
+            {"upd.date",          "Date"},
+            {"upd.desc",          "Description"},
+            {"upd.status",        "Status"},
+            {"prog.name",         "Program"},
+            {"prog.ver",          "Version"},
+            {"prog.date",         "Installed"},
+            {"prog.note",         "Note"},
+            {"drv.device",        "Device"},
+            {"drv.ver",           "Version"},
+            {"drv.date",          "Date"},
+            {"drv.status",        "Status"},
+            {"sta.name",          "Name"},
+            {"sta.status",        "Status"},
+            {"sta.cmd",           "Command"},
+            {"sta.loc",           "Location"},
+            {"sta.user",          "User"},
+            {"tsk.name",          "Task"},
+            {"tsk.status",        "Status"},
+            {"tsk.last",          "Last Run"},
+            {"tsk.next",          "Next Run"},
+            {"tsk.result",        "Result"},
+            {"tsk.created",       "Created"},
+            {"svc.name",          "Service"},
+            {"svc.sname",         "Name"},
+            {"svc.status",        "Status"},
+            {"svc.start",         "Start Type"},
+            {"prc.name",          "Process"},
+            {"prc.ram",           "RAM"},
+            {"crs.dt",            "Date / Time"},
+            {"crs.desc",          "Description"},
+            {"crs.type",          "Type"},
+            {"crs.id",            "ID"},
+            {"crs.dumps",         "Minidump Files"},
+            {"rel.date",          "Date"},
+            {"rel.source",        "Source"},
+            {"rel.desc",          "Description"},
+            {"rel.type",          "Type"},
+            // Messages
+            {"msg.ai_saved",      "AI analysis file saved:"},
+            {"msg.switch_mode",   "Switch to mode selection? The application will restart."},
+            // Dialogs
+            {"dlg.output",        "Select output folder"},
+            // Export dialog
+            {"exp.title",         "Prepare for AI Analysis"},
+            {"exp.log_period",    "Event log period:"},
+            {"exp.wer_count",     "WER reports (count):"},
+            {"exp.rel_period",    "Reliability history:"},
+            {"exp.all",           "All"},
+            {"exp.days",          "days"},
+            {"exp.full",          "Full inventory report (system, programs, drivers, crashes)"},
+            {"exp.perf",          "Performance & slowness report (A + B + C)"},
+            // Buttons
+            {"btn.ok",            "Export"},
+            {"btn.cancel",        "Cancel"},
+        };
+
+        public static string Get(string key)
+        {
+            string val;
+            return _dict.TryGetValue(key, out val) ? val : key;
+        }
+
+        public static string T(string key) { return Get(key); }
+    }
+}

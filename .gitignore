@@ -1,0 +1,11 @@
+# Build output
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.pdb
+
+# OS / editor
+Thumbs.db
+desktop.ini

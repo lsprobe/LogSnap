@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#153D58"/>
+      <stop offset="56%" stop-color="#0A1624"/>
+      <stop offset="100%" stop-color="#05101A"/>
+    </radialGradient>
+    <linearGradient id="frameGrad" x1="142" y1="114" x2="888" y2="913" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#16B8FF"/>
+      <stop offset="48%" stop-color="#20E2B4"/>
+      <stop offset="100%" stop-color="#90F043"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="251" y1="260" x2="777" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10243A"/>
+      <stop offset="100%" stop-color="#041018"/>
+    </linearGradient>
+    <linearGradient id="lensGrad" x1="595" y1="352" x2="748" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8FCFF"/>
+      <stop offset="45%" stop-color="#31D5FF"/>
+      <stop offset="100%" stop-color="#0A4777"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="28" stdDeviation="38" flood-color="#000000" flood-opacity="0.42"/>
+    </filter>
+    <filter id="pulseGlow" x="-20%" y="-150%" width="140%" height="400%">
+      <feDropShadow dx="0" dy="0" stdDeviation="12" flood-color="#80FF39" flood-opacity="0.9"/>
+    </filter>
+  </defs>
+
+  <rect x="92" y="92" width="840" height="840" rx="188" fill="url(#bgGlow)" filter="url(#softShadow)"/>
+  <rect x="92" y="92" width="840" height="840" rx="188" stroke="url(#frameGrad)" stroke-width="30"/>
+  <rect x="128" y="128" width="768" height="768" rx="158" stroke="#0A2537" stroke-width="12" opacity="0.75"/>
+
+  <path d="M198 327 H277 M747 265 H811 M770 710 H848 M201 705 H280" stroke="#15C8FF" stroke-width="8" stroke-linecap="round" opacity="0.28"/>
+  <path d="M254 327 v-44 h43 M811 265 v52 h-41 M770 710 v-54 h-45 M280 705 v43 h-52" stroke="#3DE9B7" stroke-width="6" stroke-linecap="round" opacity="0.22"/>
+  <circle cx="297" cy="283" r="11" fill="#3DF5B4" opacity="0.7"/>
+  <circle cx="770" cy="317" r="11" fill="#7CF947" opacity="0.7"/>
+  <circle cx="725" cy="656" r="10" fill="#16B8FF" opacity="0.65"/>
+  <circle cx="228" cy="748" r="10" fill="#7CF947" opacity="0.55"/>
+
+  <g filter="url(#softShadow)">
+    <rect x="246" y="283" width="474" height="309" rx="34" fill="#081522" stroke="#A9E8FF" stroke-width="12"/>
+    <rect x="278" y="319" width="410" height="231" rx="18" fill="url(#screenGrad)" stroke="#1D5678" stroke-width="6"/>
+    <path d="M218 625 L752 625 L816 697 C821 704 815 716 804 716 H168 C157 716 151 704 158 696 L218 625Z" fill="#132F47" stroke="#9DEBFF" stroke-width="9"/>
+    <path d="M279 647 H690 L720 683 H249 L279 647Z" fill="#0B1B2C"/>
+    <rect x="433" y="681" width="107" height="12" rx="6" fill="#B7F5FF" opacity="0.75"/>
+  </g>
+
+  <path d="M307 435 H373 L398 382 L438 515 L484 333 L536 514 L575 434 H650" stroke="#8BFF3F" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" filter="url(#pulseGlow)"/>
+  <path d="M307 435 H373 L398 382 L438 515 L484 333 L536 514 L575 434 H650" stroke="#E4FF56" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g filter="url(#softShadow)">
+    <circle cx="641" cy="441" r="93" fill="url(#lensGrad)" stroke="#EAFBFF" stroke-width="17"/>
+    <circle cx="641" cy="441" r="71" fill="#0E5877" opacity="0.26"/>
+    <path d="M607 390 C622 365 667 361 694 385" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" opacity="0.65"/>
+    <path d="M707 510 L797 600" stroke="#D9F6FF" stroke-width="36" stroke-linecap="round"/>
+    <path d="M719 499 L809 589" stroke="#15324A" stroke-width="18" stroke-linecap="round"/>
+  </g>
+
+  <circle cx="319" cy="337" r="34" fill="#0A2537" stroke="#3DE9B7" stroke-width="8"/>
+  <path d="M300 337 L316 353 L343 319" stroke="#8BFF3F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

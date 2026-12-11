@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>ITDiagnosticsTool</RootNamespace>
+    <AssemblyName>LogSnap</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <ApplicationIcon>Icons\logsnap_en_files\logsnap_en_app_icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Forms\StartupDialog.cs" />
+    <Compile Include="Forms\MainForm.cs" />
+    <Compile Include="Forms\ExportDialog.cs" />
+    <Compile Include="Forms\RemoteShellForm.cs" />
+    <Compile Include="Models\AppSettings.cs" />
+    <Compile Include="Models\CollectedData.cs" />
+    <Compile Include="Collectors\SystemInfoCollector.cs" />
+    <Compile Include="Collectors\NetworkCollector.cs" />
+    <Compile Include="Collectors\UpdatesCollector.cs" />
+    <Compile Include="Collectors\ProgramsCollector.cs" />
+    <Compile Include="Collectors\DriversCollector.cs" />
+    <Compile Include="Collectors\StartupCollector.cs" />
+    <Compile Include="Collectors\ScheduledTasksCollector.cs" />
+    <Compile Include="Collectors\ServicesCollector.cs" />
+    <Compile Include="Collectors\ProcessesCollector.cs" />
+    <Compile Include="Collectors\CrashLogsCollector.cs" />
+    <Compile Include="Collectors\ReliabilityCollector.cs" />
+    <Compile Include="Collectors\MinidumpAnalyzer.cs" />
+    <Compile Include="Collectors\ShutdownCollector.cs" />
+    <Compile Include="Collectors\DiskHealthCollector.cs" />
+    <Compile Include="Collectors\SmartReader.cs" />
+    <Compile Include="Collectors\DiskSpaceCollector.cs" />
+    <Compile Include="Collectors\StoreAppsCollector.cs" />
+    <Compile Include="Collectors\WheaCollector.cs" />
+    <Compile Include="Collectors\MemoryDiagnosticCollector.cs" />
+    <Compile Include="Collectors\GpuCollector.cs" />
+    <Compile Include="Collectors\ProblemDevicesCollector.cs" />
+    <Compile Include="Collectors\PowerEventsCollector.cs" />
+    <Compile Include="Collectors\PowerConfigCollector.cs" />
+    <Compile Include="Collectors\BatteryCollector.cs" />
+    <Compile Include="Collectors\BatteryReportCollector.cs" />
+    <Compile Include="Collectors\PerformanceCollector.cs" />
+    <Compile Include="Collectors\ProfileDiagCollector.cs" />
+    <Compile Include="Collectors\SecurityCollector.cs" />
+    <Compile Include="Collectors\RecentChangesCollector.cs" />
+    <Compile Include="Collectors\LatencyBenchmark.cs" />
+    <Compile Include="Helpers\Logger.cs" />
+    <Compile Include="Helpers\SmbHelper.cs" />
+    <Compile Include="Helpers\RemoteExec.cs" />
+    <Compile Include="Helpers\MarkdownExporter.cs" />
+    <Compile Include="Helpers\Localization.cs" />
+    <Compile Include="Helpers\WmiRegistry.cs" />
+    <Compile Include="Helpers\BrandHelper.cs" />
+    <Compile Include="Helpers\Methodology.cs" />
+    <Compile Include="Forms\MethodologyDialog.cs" />
+    <Compile Include="Forms\UserProfileDialog.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Icons\logsnap_en_files\logsnap_en_app_icon.ico" />
+    <EmbeddedResource Include="Icons\logsnap_en_files\logsnap_en_icon_1024.png" />
+    <EmbeddedResource Include="Icons\logsnap_en_files\logsnap_ls.png" />
+    <EmbeddedResource Include="Icons\logsnap_en_files\logsnap_ls_faint.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
