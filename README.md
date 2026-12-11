@@ -113,10 +113,12 @@ phone home. The full source is in this repository, so you can read exactly what
 it does and build the `.exe` yourself; each release also lists the file's
 **SHA-256** so you can verify the binary you downloaded.
 
-## Documentation
+## How it works
 
-Full documentation (what each section means and how the data is collected) is
-attached to each [release](../../releases/latest).
+Every section documents itself inside the app: 4-click a section's title to
+open the **Methodology** view, which shows the exact source, query and
+equivalent PowerShell for that data. The rest is in the source - each area is
+a collector under `Collectors\`.
 
 ## Contributing
 
